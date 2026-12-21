@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diet Fakhri — Catatan & Statistik</title>
+<style>
+:root{--orange:#FC4C02;--ink:#242428;--muted:#6d6d78;--line:#e6e6eb;--bg:#f7f7fa;--green:#2e9e5b;--red:#d64545;--amber:#e8a13a}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:880px;margin:auto;display:flex;align-items:center;gap:10px;padding:12px 16px}
+.logo{color:var(--orange);font-weight:900;font-size:22px;letter-spacing:-.5px}.logo span{color:var(--ink)}
+.bar small{color:var(--muted);margin-left:auto}
+main{max-width:880px;margin:auto;padding:16px;display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 12px}
+.sub{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat .num{font-size:32px;font-weight:800;line-height:1}.stat .num em{font-style:normal;color:var(--orange)}
+.stat .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.progress{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.progress i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .6s}
+.row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.act{border-left:4px solid var(--orange);padding:8px 0 8px 12px;margin:10px 0}
+.act b{display:block}.act span{color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff;vertical-align:2px;margin-left:6px}
+.bersih{background:var(--green)}.cheat{background:var(--red)}.bolong{background:#9a9aa5}.berjalan{background:var(--amber)}
+.day{padding:12px 0;border-top:1px solid var(--line)}.day:first-of-type{border-top:0}
+.day .date{color:var(--muted);font-size:13px}.day p{margin:6px 0;font-size:14px;line-height:1.5}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cell{aspect-ratio:1;border-radius:8px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.cell.bersih{background:var(--green);color:#fff;font-weight:700}.cell.cheat{background:var(--red);color:#fff;font-weight:700}
+.cell.bolong{background:#c9c9d1;color:#fff}.cell.berjalan{background:var(--amber);color:#fff;font-weight:700}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.sched div{background:var(--bg);border-radius:10px;padding:10px}.sched b{color:var(--orange);font-size:18px;display:block}
+.sched span{font-size:13px;color:var(--muted)}
+svg{width:100%;height:auto;display:block}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 24px}
+@media(max-width:520px){.stat .num{font-size:26px}h1{font-size:22px}}
+</style></head><body>
+<header><div class="bar"><div class="logo">DIET<span>FAKHRI</span></div><small id="upd"></small></div></header>
+<main id="app"><div class="card">Memuat data…</div></main>
+<footer>Dicatat tiap hari sama Asep · target 85 kg, lalu 80 kg · gas terus 💪</footer>
+<script>
+const fmt=n=>n==null?"—":Number(n).toLocaleString("id-ID");
+function chart(days,key,color,unit){
+  const pts=days.filter(d=>d[key]!=null);
+  if(pts.length<2)return `<p class="sub">Data ${unit} baru ${pts.length} titik, grafik muncul setelah 2 hari tercatat.</p>`;
+  const vals=pts.map(d=>d[key]),min=Math.min(...vals),max=Math.max(...vals),pad=(max-min)*.2||1;
+  const W=800,H=180,X=i=>40+i*(W-70)/(pts.length-1),Y=v=>H-30-((v-(min-pad))/((max+pad)-(min-pad)))*(H-55);
+  const line=pts.map((d,i)=>`${X(i)},${Y(d[key])}`).join(" ");
+  const dots=pts.map((d,i)=>`<circle cx="${X(i)}" cy="${Y(d[key])}" r="5" fill="${color}"/><text x="${X(i)}" y="${Y(d[key])-10}" text-anchor="middle" font-size="13" font-weight="700" fill="#242428">${fmt(d[key])}</text><text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#6d6d78">Day ${d.day}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}"><polyline points="${line}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>${dots}</svg>`;
+}
+fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
+  const p=d.profile,days=[...d.days].sort((a,b)=>a.day-b.day),last=days[days.length-1];
+  document.getElementById("upd").textContent="update "+d.updated;
+  const clean=days.filter(x=>x.status==="bersih").length;
+  let streak=0;for(let i=days.length-1;i>=0;i--){if(days[i].status==="bersih"||days[i].status==="berjalan")streak++;else break;}
+  const totalKm=days.reduce((s,x)=>s+(x.distanceKm||0),0);
+  const cur=[...days].reverse().find(x=>x.weightKg)?.weightKg??p.startWeightKg;
+  const pct=Math.max(0,Math.min(100,(p.startWeightKg-cur)/(p.startWeightKg-p.targetWeightKg)*100));
+  const raceDays=Math.ceil((new Date(p.race.date)-new Date())/864e5);
+  const cal=days.map(x=>`<div class="cell ${x.status}" title="Day ${x.day} · ${x.date} · ${x.status}">${x.day}</div>`).join("");
+  document.getElementById("app").innerHTML=`
+  <section class="card"><h1>Perjalanan ke ${p.targetWeightKg} kg 🏃</h1>
+    <div class="sub">Mulai ${p.startWeightKg} kg · ${p.heightCm} cm · BMI ${String(p.bmi).replace(".",",")} · Day 1 = 21 Des 2026</div>
+    <div class="progress"><i style="width:${Math.max(pct,2)}%"></i></div>
+    <div class="row"><span>${p.startWeightKg} kg</span><span>sekarang ±${cur} kg</span><span>target ${p.targetWeightKg} kg → ${p.nextTargetKg} kg</span></div></section>
+  <section class="card"><div class="grid">
+    <div class="stat"><div class="num"><em>Day ${last.day}</em></div><div class="lbl">hari berjalan</div></div>
+    <div class="stat"><div class="num">${streak}</div><div class="lbl">streak bersih</div></div>
+    <div class="stat"><div class="num">${clean}</div><div class="lbl">hari bersih</div></div>
+    <div class="stat"><div class="num">${totalKm.toFixed(2).replace(".",",")}<small> km</small></div><div class="lbl">total jarak</div></div>
+    <div class="stat"><div class="num">${raceDays}</div><div class="lbl">hari ke race</div></div>
+  </div><p class="sub" style="margin:12px 0 0">🏁 ${p.race.name} · 25 Jul 2027 · bakar harian ±${p.tdee} kkal · target makan ${p.calorieTarget} kkal · protein ${p.proteinTarget}/hari</p></section>
+  <section class="card"><h2>Kalender diet</h2><div class="cal">${cal}</div>
+    <div class="legend"><span><i class="dot" style="background:var(--green)"></i>bersih</span><span><i class="dot" style="background:var(--amber)"></i>berjalan</span><span><i class="dot" style="background:var(--red)"></i>cheat</span><span><i class="dot" style="background:#c9c9d1"></i>bolong</span></div></section>
+  <section class="card"><h2>Tren kalori (kkal)</h2>${chart(days,"calories","#FC4C02","kalori")}</section>
+  <section class="card"><h2>Tren berat (kg)</h2>${chart(days,"weightKg","#242428","berat")}</section>
+  <section class="card"><h2>Tren langkah</h2>${chart(days,"steps","#2e9e5b","langkah")}</section>
+  <section class="card"><h2>Jadwal harian</h2><div class="sched">${d.schedule.map(s=>`<div><b>${s.time}</b><span>${s.label}</span></div>`).join("")}</div></section>
+  <section class="card"><h2>Catatan harian</h2>${[...days].reverse().map(x=>`
+    <div class="day"><b>Day ${x.day}</b><span class="tag ${x.status}">${x.status}</span>
+    <div class="date">${x.date} · ${x.caloriesLabel}${x.weightKg?` · ±${x.weightKg} kg`:""}</div>
+    <p>${x.note}</p>${(x.activities||[]).map(a=>`<div class="act"><b>${a.title}</b><span>${a.type} · ${a.detail}</span></div>`).join("")}</div>`).join("")}
+  </section>`;
+}).catch(e=>{document.getElementById("app").innerHTML='<div class="card">Gagal memuat data.json</div>';});
+</script></body></html>
