@@ -76,12 +76,13 @@ fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   <section class="card"><h2>Kalender diet</h2><div class="cal">${cal}</div>
     <div class="legend"><span><i class="dot" style="background:var(--green)"></i>bersih</span><span><i class="dot" style="background:var(--amber)"></i>berjalan</span><span><i class="dot" style="background:var(--red)"></i>cheat</span><span><i class="dot" style="background:#c9c9d1"></i>bolong</span></div></section>
   <section class="card"><h2>Tren kalori (kkal)</h2>${chart(days,"calories","#FC4C02","kalori")}</section>
+  <section class="card"><h2>Defisit kalori per hari (kkal)</h2><p class="sub">Bakar harian ±2.750–3.000 kkal dikurang kalori masuk. Angka tengah rentang.</p>${chart(days,"deficit","#2e9e5b","defisit")}</section>
   <section class="card"><h2>Tren berat (kg)</h2>${chart(days,"weightKg","#242428","berat")}</section>
   <section class="card"><h2>Tren langkah</h2>${chart(days,"steps","#2e9e5b","langkah")}</section>
   <section class="card"><h2>Jadwal harian</h2><div class="sched">${d.schedule.map(s=>`<div><b>${s.time}</b><span>${s.label}</span></div>`).join("")}</div></section>
   <section class="card"><h2>Catatan harian</h2>${[...days].reverse().map(x=>`
     <div class="day"><b>Day ${x.day}</b><span class="tag ${x.status}">${x.status}</span>
-    <div class="date">${x.date} · ${x.caloriesLabel}${x.weightKg?` · ±${x.weightKg} kg`:""}</div>
+    <div class="date">${x.date} · ${x.caloriesLabel} · ${x.deficitLabel||""}${x.weightKg?` · ±${x.weightKg} kg`:""}</div>
     <p>${x.note}</p>${(x.activities||[]).map(a=>`<div class="act"><b>${a.title}</b><span>${a.type} · ${a.detail}</span></div>`).join("")}</div>`).join("")}
   </section>`;
 }).catch(e=>{document.getElementById("app").innerHTML='<div class="card">Gagal memuat data.json</div>';});
