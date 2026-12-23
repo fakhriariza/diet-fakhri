@@ -60,6 +60,11 @@ fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   const cur=[...days].reverse().find(x=>x.weightKg)?.weightKg??p.startWeightKg;
   const pct=Math.max(0,Math.min(100,(p.startWeightKg-cur)/(p.startWeightKg-p.targetWeightKg)*100));
   const raceDays=Math.ceil((new Date(p.race.date)-new Date())/864e5);
+  const deficitDays=days.filter(x=>x.deficit!=null);
+  const totalDeficit=deficitDays.reduce((s,x)=>s+x.deficit,0);
+  const avgDeficit=deficitDays.length?Math.round(totalDeficit/deficitDays.length):0;
+  const fatEq=(totalDeficit/7700).toFixed(2).replace(".",",");
+  const deficitRows=[...deficitDays].reverse().map(x=>`<div class="row" style="font-size:15px;color:var(--ink);padding:6px 0;border-top:1px solid var(--line)"><span>Day ${x.day} · ${x.date}</span><b>${x.deficitLabel||("defisit ±"+fmt(x.deficit)+" kkal")}</b></div>`).join("");
   const cal=days.map(x=>`<div class="cell ${x.status}" title="Day ${x.day} · ${x.date} · ${x.status}">${x.day}</div>`).join("");
   document.getElementById("app").innerHTML=`
   <section class="card"><h1>Perjalanan ke ${p.targetWeightKg} kg 🏃</h1>
@@ -73,6 +78,14 @@ fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
     <div class="stat"><div class="num">${totalKm.toFixed(2).replace(".",",")}<small> km</small></div><div class="lbl">total jarak</div></div>
     <div class="stat"><div class="num">${raceDays}</div><div class="lbl">hari ke race</div></div>
   </div><p class="sub" style="margin:12px 0 0">🏁 ${p.race.name} · 25 Jul 2027 · bakar harian ±${p.tdee} kkal · target makan ${p.calorieTarget} kkal · protein ${p.proteinTarget}/hari</p></section>
+  <section class="card" style="border:2px solid var(--green)"><h2 style="color:var(--green)">Defisit kalori</h2>
+    <div class="grid">
+      <div class="stat"><div class="num">${fmt(totalDeficit)}</div><div class="lbl">total defisit tercatat (kkal)</div></div>
+      <div class="stat"><div class="num">±${fatEq}<small> kg</small></div><div class="lbl">setara lemak (1 kg ≈ 7.700 kkal)</div></div>
+      <div class="stat"><div class="num">${fmt(avgDeficit)}</div><div class="lbl">rata-rata defisit / hari (kkal)</div></div>
+    </div>
+    <div style="margin-top:10px">${deficitRows||'<p class="sub">Belum ada hari dengan defisit tercatat.</p>'}</div>
+    <p class="sub" style="margin:10px 0 0">Target defisit aman ±500–750 kkal/hari. Di atas itu turunnya cepat, tapi risiko otot ikut turun dan gampang naik lagi. Angka setara lemak bukan janji timbangan, air tubuh ikut bergerak.</p></section>
   <section class="card"><h2>Kalender diet</h2><div class="cal">${cal}</div>
     <div class="legend"><span><i class="dot" style="background:var(--green)"></i>bersih</span><span><i class="dot" style="background:var(--amber)"></i>berjalan</span><span><i class="dot" style="background:var(--red)"></i>cheat</span><span><i class="dot" style="background:#c9c9d1"></i>bolong</span></div></section>
   <section class="card"><h2>Tren kalori (kkal)</h2>${chart(days,"calories","#FC4C02","kalori")}</section>
