@@ -91,18 +91,37 @@
      "detail": "3,00 km · 30:10 · pace 10:03/km · 3.854 langkah · bakar ±280–320 kkal",
      "title": "ya lumayan",
      "type": "Lari-jalan"
+    },
+    {
+     "detail": "±680–800 kkal · protein ±55–65g",
+     "title": "Nasi + dada ayam besar + tempe bacem + tumis kangkung",
+     "type": "Makan"
     }
    ],
    "calories": null,
-   "caloriesLabel": "target 1.500–1.700 kkal",
+   "caloriesLabel": "siang ±680–800 kkal · malam belum report",
    "date": "2026-12-24",
    "day": 4,
    "deficit": null,
-   "deficitLabel": "defisit belum dihitung",
+   "deficitLabel": "defisit belum dihitung · makan malam belum report",
    "distanceKm": 3.0,
-   "note": "Day 4 berjalan. Lari pagi 3,00 km pace 10:03/km, naik dari baseline 2,68 km pace 10:49/km. Fokus protein naik lewat porsi di 2x makan, tetap tanpa snack.",
+   "note": "Day 4 belum bisa ditutup: lari pagi 3,00 km pace 10:03/km (naik dari baseline 2,68 km pace 10:49/km), makan siang nasi ±1 kepal + dada ayam porsi besar + tempe bacem 1 besar + tumis kangkung + sambal ijo (±680–800 kkal, protein ±55–65g) bersih. Makan malam belum dilaporkan per 22:34 WIB, jadi status belum dianggap bersih/cheat/bolong. Push up/sit up malam belum report.",
    "status": "berjalan",
    "steps": 3854,
+   "weightKg": 98
+  },
+  {
+   "activities": [],
+   "calories": null,
+   "caloriesLabel": "target 1.500–1.700 kkal",
+   "date": "2026-12-25",
+   "day": 5,
+   "deficit": null,
+   "deficitLabel": "defisit belum dihitung",
+   "distanceKm": null,
+   "note": "Day 5 berjalan. Fokus protein naik lewat porsi di 2x makan (12:00 & 19:00), tetap tanpa snack. Makan malam Day 4 masih menunggu report.",
+   "status": "berjalan",
+   "steps": null,
    "weightKg": 98
   }
  ],
