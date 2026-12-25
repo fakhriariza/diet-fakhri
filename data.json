@@ -111,15 +111,40 @@
    "weightKg": 98
   },
   {
+   "activities": [
+    {
+     "detail": "±600–750 kkal · protein ±50–60g",
+     "title": "Nasi ±1,5 kepal + ayam potong besar + telur ceplok",
+     "type": "Makan"
+    },
+    {
+     "detail": "±800–1.000 kkal · protein ±35–45g",
+     "title": "Nasi ±2 kepal + udang goreng bumbu + sambal + lauk suwir",
+     "type": "Makan"
+    }
+   ],
+   "calories": 1575,
+   "caloriesLabel": "±1.400–1.750 kkal",
+   "date": "2026-12-25",
+   "day": 5,
+   "deficit": 1300,
+   "deficitLabel": "defisit ±1.000–1.600 kkal",
+   "distanceKm": null,
+   "note": "Bersih longgar. Siang nasi ±1,5 kepal + ayam potong porsi besar + telur ceplok 1 (±600–750 kkal, protein ±50–60g). Malam nasi ±2 kepal + udang goreng bumbu ±6–7 ekor + sambal + lauk suwir gelap (±800–1.000 kkal, protein ±35–45g). Nasi dan minyak gorengan di atas aturan, tapi tetap 2x makan tanpa minuman manis/ngemil. Langkah/olahraga belum report. Makan malam Day 4 masih belum dilaporkan.",
+   "status": "bersih",
+   "steps": null,
+   "weightKg": 98
+  },
+  {
    "activities": [],
    "calories": null,
    "caloriesLabel": "target 1.500–1.700 kkal",
-   "date": "2026-12-25",
-   "day": 5,
+   "date": "2026-12-26",
+   "day": 6,
    "deficit": null,
    "deficitLabel": "defisit belum dihitung",
    "distanceKm": null,
-   "note": "Day 5 berjalan. Fokus protein naik lewat porsi di 2x makan (12:00 & 19:00), tetap tanpa snack. Makan malam Day 4 masih menunggu report.",
+   "note": "Day 6 berjalan. Trip Sentul PP; jaga 2x makan, protein besar, tanpa minuman manis/ngemil. Makan malam Day 4 masih menunggu report.",
    "status": "berjalan",
    "steps": null,
    "weightKg": 98
@@ -165,5 +190,5 @@
    "time": "20:30"
   }
  ],
- "updated": "2026-12-24"
+ "updated": "2026-12-25"
 }
