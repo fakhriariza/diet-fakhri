@@ -138,13 +138,27 @@
   {
    "activities": [],
    "calories": null,
-   "caloriesLabel": "target 1.500–1.700 kkal",
+   "caloriesLabel": "tidak ada report",
    "date": "2026-12-26",
    "day": 6,
    "deficit": null,
+   "deficitLabel": "defisit tidak dihitung · bolong report",
+   "distanceKm": null,
+   "note": "Day 6 bolong report: trip Sentul PP, tidak ada report makan siang, makan malam, cheat, lari, maupun push up/sit up sampai 22:34 WIB, jadi tidak diasumsikan bersih maupun cheat. Makan malam Day 4 juga masih belum dilaporkan.",
+   "status": "bolong",
+   "steps": null,
+   "weightKg": 98
+  },
+  {
+   "activities": [],
+   "calories": null,
+   "caloriesLabel": "target 1.500–1.700 kkal",
+   "date": "2026-12-27",
+   "day": 7,
+   "deficit": null,
    "deficitLabel": "defisit belum dihitung",
    "distanceKm": null,
-   "note": "Day 6 berjalan. Trip Sentul PP; jaga 2x makan, protein besar, tanpa minuman manis/ngemil. Makan malam Day 4 masih menunggu report.",
+   "note": "Day 7 berjalan. Balik ke aturan: 2x makan jam 12.00 & 19.00, protein besar, nasi 1 kepal, tanpa minuman manis/gorengan/ngemil. Report Day 6 dan makan malam Day 4 masih ditunggu.",
    "status": "berjalan",
    "steps": null,
    "weightKg": 98
@@ -190,5 +204,5 @@
    "time": "20:30"
   }
  ],
- "updated": "2026-12-25"
+ "updated": "2026-12-26"
 }
