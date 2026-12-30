@@ -194,13 +194,27 @@
   {
    "activities": [],
    "calories": null,
-   "caloriesLabel": "target 1.500–1.700 kkal",
+   "caloriesLabel": "tidak ada report",
    "date": "2026-12-30",
    "day": 10,
    "deficit": null,
+   "deficitLabel": "defisit tidak dihitung · bolong report",
+   "distanceKm": null,
+   "note": "Day 10 bolong report: tidak ada report makan siang, makan malam, cheat, langkah/jalan, maupun push up/sit up sampai 22:34 WIB (sudah ditanya di pengingat cheat-check), jadi tidak diasumsikan bersih maupun cheat. Report Day 6, Day 7, Day 8, Day 9, dan makan malam Day 4 juga masih belum dilaporkan.",
+   "status": "bolong",
+   "steps": null,
+   "weightKg": 98
+  },
+  {
+   "activities": [],
+   "calories": null,
+   "caloriesLabel": "target 1.500–1.700 kkal",
+   "date": "2026-12-31",
+   "day": 11,
+   "deficit": null,
    "deficitLabel": "defisit belum dihitung",
    "distanceKm": null,
-   "note": "Day 10 berjalan. Balik ke aturan: 2x makan jam 12.00 & 19.00, protein besar, nasi 1 kepal, tanpa minuman manis/gorengan/ngemil, jalan/lari pagi + push up/sit up. Report Day 6, Day 7, Day 8, Day 9, dan makan malam Day 4 masih ditunggu.",
+   "note": "Day 11 berjalan. Balik ke aturan: 2x makan jam 12.00 & 19.00, protein besar, nasi 1 kepal, tanpa minuman manis/gorengan/ngemil, jalan/lari pagi + push up/sit up. Report Day 6, Day 7, Day 8, Day 9, Day 10, dan makan malam Day 4 masih ditunggu.",
    "status": "berjalan",
    "steps": null,
    "weightKg": 98
@@ -246,5 +260,5 @@
    "time": "20:30"
   }
  ],
- "updated": "2026-12-29"
+ "updated": "2026-12-30"
 }
